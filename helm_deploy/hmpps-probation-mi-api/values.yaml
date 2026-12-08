@@ -30,6 +30,7 @@ generic-service:
     HMPPS_SQS_USE_WEB_TOKEN: "true"
     DPR_LIB_SERVICENAME: hmpps-probation-mi-ui
     ATHENA_WORKGROUP: dpr-generic-athena-workgroup
+    REDSHIFT_EXTERNAL_SCHEMA: reports
 
 
   # Pre-existing kubernetes secrets to load as environment variables in the deployment.
