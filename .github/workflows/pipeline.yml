@@ -31,7 +31,7 @@ jobs:
       deploy-ref: refs/heads/main
       enable-release-tag: true
       deploy-preprod-prod: false
-      deploy-dev-on-feature-branches: true
+      deploy-dev-on-feature-branches: false
       enable-probation: true
       probation-chart-name: hmpps-probation-mi-api
       probation-release-name: hmpps-probation-mi-api
