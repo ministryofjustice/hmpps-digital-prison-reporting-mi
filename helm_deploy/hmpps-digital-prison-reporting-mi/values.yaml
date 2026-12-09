@@ -28,6 +28,8 @@ generic-service:
     DEFINITIONS_S3_ENABLED: false
     HMPPS_SQS_USE_WEB_TOKEN: "true"
     DPR_LIB_SERVICENAME: hmpps-digital-prison-reporting-mi
+    ATHENA_WORKGROUP: dpr-generic-athena-workgroup
+    REDSHIFT_EXTERNAL_SCHEMA: reports
 
   namespace_secrets:
     hmpps-digital-prison-reporting-mi:

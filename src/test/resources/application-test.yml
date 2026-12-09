@@ -62,6 +62,7 @@ dpr:
       database: REDSHIFT_DATA_DB
       s3location: dpr-working-development/reports
       athenaworkgroup: athenaWorkgroup
+      externalschema: reports
 
 hmpps:
   auth:

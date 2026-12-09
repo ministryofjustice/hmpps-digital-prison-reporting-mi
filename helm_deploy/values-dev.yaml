@@ -14,13 +14,16 @@ generic-service:
     ME_CASELOADS_API_HOST: https://manage-users-api-dev.hmpps.service.justice.gov.uk
     REDSHIFT_DATA_CLUSTER_ID: dpr-redshift-development
     REDSHIFT_DATA_DB: datamart
-    REDSHIFT_DATA_S3_LOCATION: dpr-working-development/reports
+    REDSHIFT_DATA_S3_LOCATION: dpr-working-development/reports_prisons
     DPR_LIB_AWS_ACCOUNTID: "771283872747"
+#    DPR_LIB_AWS_STS_ROLENAME: "dpr-reporting-prisons-role"
     AURORA_MISSING_REPORT_PORT: 5432
     SENTRY_ENVIRONMENT: development
     URL_ENV_SUFFIX: dev
     DEFINITIONS_S3_ENABLED: true
     DEFINITIONS_S3_BUCKET: dpr-data-product-definitions-development
+    REDSHIFT_EXTERNAL_SCHEMA: reports_prisons
+    ATHENA_WORKGROUP: dpr-reporting-prisons-athena-workgroup
 
   scheduledDowntime:
     enabled: true
