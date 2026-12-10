@@ -15,13 +15,15 @@ generic-service:
     ME_CASELOADS_API_HOST: https://manage-users-api-dev.hmpps.service.justice.gov.uk
     REDSHIFT_DATA_CLUSTER_ID: dpr-redshift-test
     REDSHIFT_DATA_DB: datamart
-    REDSHIFT_DATA_S3_LOCATION: dpr-working-test/reports
+    REDSHIFT_DATA_S3_LOCATION: dpr-working-test/reports_probation
     DPR_LIB_AWS_ACCOUNTID: "203591025782"
     AURORA_MISSING_REPORT_PORT: 5432
     SENTRY_ENVIRONMENT: test
     URL_ENV_SUFFIX: test
     DEFINITIONS_S3_ENABLED: true
     DEFINITIONS_S3_BUCKET: dpr-data-product-definitions-test
+    REDSHIFT_EXTERNAL_SCHEMA: reports_probation
+    ATHENA_WORKGROUP: dpr-reporting-probation-athena-workgroup
 
   scheduledDowntime:
     enabled: true

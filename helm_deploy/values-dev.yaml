@@ -16,7 +16,7 @@ generic-service:
     REDSHIFT_DATA_DB: datamart
     REDSHIFT_DATA_S3_LOCATION: dpr-working-development/reports_prisons
     DPR_LIB_AWS_ACCOUNTID: "771283872747"
-#    DPR_LIB_AWS_STS_ROLENAME: "dpr-reporting-prisons-role"
+    DPR_LIB_AWS_STS_ROLENAME: "dpr-reporting-prisons-role"
     AURORA_MISSING_REPORT_PORT: 5432
     SENTRY_ENVIRONMENT: development
     URL_ENV_SUFFIX: dev
