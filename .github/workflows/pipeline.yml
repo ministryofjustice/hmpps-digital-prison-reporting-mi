@@ -32,12 +32,7 @@ jobs:
       enable-release-tag: true
       deploy-preprod-prod: false
         # PR DEV deploy only when labeled "ship to dev"; main always deploys via deploy-ref.
-<<<<<<< HEAD
-      deploy-dev-on-feature-branches: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'ship to dev') }}
-=======
       deploy-dev-on-feature-branches: ${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, '🚀ship to dev') }}
->>>>>>> 35866ff (Adding rocket)
-      enable-sentry: false
       enable-probation: true
       probation-chart-name: hmpps-probation-mi-api
       probation-release-name: hmpps-probation-mi-api
