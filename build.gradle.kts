@@ -23,8 +23,8 @@ dependencies {
   implementation("uk.gov.justice.service.hmpps:hmpps-digital-prison-reporting-lib:18.10.0-alpha.2")
   implementation("uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter:3.0.3")
 
-  implementation("software.amazon.awssdk:redshiftdata:${awsSdkVersion}")
-  implementation("software.amazon.awssdk:sts:${awsSdkVersion}")
+  implementation("software.amazon.awssdk:redshiftdata:$awsSdkVersion")
+  implementation("software.amazon.awssdk:sts:$awsSdkVersion")
 
   // Swagger
   implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.1.1")
