@@ -2,6 +2,7 @@ package uk.gov.justice.digital.hmpps.digitalprisonreportingmi
 
 import org.apache.commons.lang3.time.StopWatch
 import org.springframework.beans.factory.annotation.Value
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.context.annotation.Primary
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate
@@ -31,6 +32,7 @@ import uk.gov.justice.digital.hmpps.digitalprisonreportinglib.service.model.Prom
 
 @Service
 @Primary
+@ConditionalOnBean(RedshiftDataClient::class)
 class RedshiftDataApiRepository(
   override val redshiftDataClient: RedshiftDataClient,
   private val tableIdGenerator: TableIdGenerator,
