@@ -4,6 +4,9 @@ name: Release
 # prison chart and the probation chart. preprod and prod need a published,
 # non-prerelease GitHub Release. Dev and test may also use app-version
 # plus checkout-ref.
+#
+# Manual (Actions UI): use environment=dev|test only.
+# preprod/prod: promote via hmpps-reporting-releases (octo-sts dispatch).
 
 on:
   # Promote only via workflow_dispatch (Actions UI or hmpps-reporting-releases).
@@ -11,13 +14,8 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        description: Target environment (must match a GitHub Environment)
-        type: choice
-        options:
-          - dev
-          - test
-          - preprod
-          - prod
+        description: 'dev|test (manual). preprod|prod only via hmpps-reporting-releases'
+        type: string
         required: true
       release-tag:
         description: Stable app release tag (e.g. v1.0.0)
@@ -66,7 +64,43 @@ permissions:
   id-token: write
 
 jobs:
+  guard:
+    name: Restrict protected environments
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Allow preprod/prod only from releases board
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
+          ACTOR: ${{ github.actor }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+        run: |
+          set -euo pipefail
+          case "${ENVIRONMENT}" in
+            dev|test|preprod|prod) ;;
+            *)
+              echo "::error::Invalid environment '${ENVIRONMENT}' (expected dev|test|preprod|prod)"
+              exit 1
+              ;;
+          esac
+          case "${ENVIRONMENT}" in
+            preprod|prod)
+              # Releases board dispatches with an Octo STS installation token.
+              if [ "${ACTOR}" = 'octo-sts[bot]' ] || [ "${TRIGGERING_ACTOR}" = 'octo-sts[bot]' ]; then
+                echo "Protected environment ${ENVIRONMENT}: allowed for ${ACTOR}"
+                exit 0
+              fi
+              echo "::error::preprod/prod cannot be deployed from this repository by ${ACTOR}."
+              echo "::error::Promote via ministryofjustice/hmpps-reporting-releases instead."
+              exit 1
+              ;;
+            *)
+              echo "Unprotected environment ${ENVIRONMENT}: allowed for ${ACTOR}"
+              ;;
+          esac
+
   prison:
+    needs: [guard]
     if: github.event_name == 'workflow_dispatch'
     uses: ministryofjustice/hmpps-reporting-workflows/.github/workflows/generic_release_pipeline.yml@test/tag-based-releases
     secrets: inherit
@@ -86,6 +120,7 @@ jobs:
       enable-sentry: false
 
   probation:
+    needs: [guard]
     if: github.event_name == 'workflow_dispatch'
     uses: ministryofjustice/hmpps-reporting-workflows/.github/workflows/generic_release_pipeline.yml@test/tag-based-releases
     secrets: inherit
