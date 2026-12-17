@@ -17,8 +17,16 @@ class BeanInspector(
 
   @EventListener(ApplicationReadyEvent::class)
   fun inspect() {
-    context.getBeansOfType(RedshiftDataApiRepository::class.java).forEach { (name, bean) ->
-      log.warn("Bean: $name, Class: ${bean.javaClass.name}")
-    }
+    println("Subclass beans:")
+    context.getBeansOfType(uk.gov.justice.digital.hmpps.digitalprisonreportingmi.RedshiftDataApiRepository::class.java)
+      .forEach { (name, bean) ->
+        println("$name -> ${bean.javaClass.name}")
+      }
+
+    println("Parent beans:")
+    context.getBeansOfType(RedshiftDataApiRepository::class.java)
+      .forEach { (name, bean) ->
+        println("$name -> ${bean.javaClass.name}")
+      }
   }
 }
