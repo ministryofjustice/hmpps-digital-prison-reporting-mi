@@ -2,8 +2,10 @@ package uk.gov.justice.digital.hmpps.digitalprisonreportingmi
 
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication
+import org.springframework.context.annotation.Import
 
 @SpringBootApplication
+@Import(RedshiftDataApiRepository::class)
 class DigitalPrisonReportingMi
 
 fun main(args: Array<String>) {
