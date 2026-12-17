@@ -123,4 +123,5 @@ dpr:
       s3location: ${REDSHIFT_DATA_S3_LOCATION}
       athenaworkgroup: ${ATHENA_WORKGROUP}
       externalschema: ${REDSHIFT_EXTERNAL_SCHEMA}
+      enabled: true
 
