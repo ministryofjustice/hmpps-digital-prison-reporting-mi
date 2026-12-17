@@ -42,6 +42,9 @@ management.endpoint:
 
 dpr:
   lib:
+    aws:
+      sts:
+        enabled: true
     caseloads:
       host: http://localhost:9999
     manage-users:

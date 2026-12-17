@@ -13,14 +13,18 @@ configurations {
 }
 
 val testContainersVersion = "1.21.4"
+val awsSdkVersion = "2.56.0"
 
 dependencies {
   implementation("org.springframework.boot:spring-boot-starter-data-jpa")
   implementation("org.springframework.boot:spring-boot-starter-actuator")
   implementation("io.micrometer:micrometer-registry-prometheus")
   implementation("com.amazon.redshift:redshift-jdbc42:2.3.0")
-  implementation("uk.gov.justice.service.hmpps:hmpps-digital-prison-reporting-lib:18.10.0")
+  implementation("uk.gov.justice.service.hmpps:hmpps-digital-prison-reporting-lib:18.10.0-alpha.2")
   implementation("uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter:3.0.3")
+
+  implementation("software.amazon.awssdk:redshiftdata:$awsSdkVersion")
+  implementation("software.amazon.awssdk:sts:$awsSdkVersion")
 
   // Swagger
   implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.1.1")
