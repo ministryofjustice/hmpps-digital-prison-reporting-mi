@@ -12,12 +12,15 @@ generic-service:
     ME_CASELOADS_API_HOST: https://manage-users-api.hmpps.service.justice.gov.uk
     REDSHIFT_DATA_CLUSTER_ID: dpr-redshift-production
     REDSHIFT_DATA_DB: datamart
-    REDSHIFT_DATA_S3_LOCATION: dpr-working-production/reports
+    REDSHIFT_DATA_S3_LOCATION: dpr-working-production/reports_prisons
     DPR_LIB_AWS_ACCOUNTID: "004723187462"
     AURORA_MISSING_REPORT_PORT: 5432
     SENTRY_ENVIRONMENT: production
     DEFINITIONS_S3_ENABLED: true
     DEFINITIONS_S3_BUCKET: dpr-data-product-definitions-production
+    DPR_LIB_AWS_STS_ROLENAME: "dpr-reporting-prisons-role"
+    REDSHIFT_EXTERNAL_SCHEMA: reports_prisons
+    ATHENA_WORKGROUP: dpr-reporting-prisons-athena-workgroup
 
 # CloudPlatform AlertManager receiver to route prometheus alerts to slack
 # See https://user-guide.cloud-platform.service.justice.gov.uk/documentation/monitoring-an-app/how-to-create-alarms.html#creating-your-own-custom-alerts
