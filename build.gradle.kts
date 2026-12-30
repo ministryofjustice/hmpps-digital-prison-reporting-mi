@@ -1,11 +1,11 @@
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.5"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.6"
   kotlin("jvm") version "2.5.0"
   kotlin("plugin.spring") version "2.5.0"
   kotlin("plugin.jpa") version "2.5.0"
   id("jacoco")
   id("org.barfuin.gradle.jacocolog") version "4.0.3"
-  id("io.sentry.jvm.gradle") version "6.29.0"
+  id("io.sentry.jvm.gradle") version "6.30.0"
 }
 
 configurations {
@@ -23,7 +23,7 @@ dependencies {
   implementation("uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter:3.1.0")
 
   // Swagger
-  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0")
+  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.1")
 
   // Testing
   testImplementation("org.flywaydb:flyway-core")
